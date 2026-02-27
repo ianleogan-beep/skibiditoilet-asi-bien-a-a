@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestiario Fantástico</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0a0f;
+    --parchment: #f5eedc;
+    --gold: #c9962e;
+    --gold-light: #e8c060;
+    --crimson: #8b1a1a;
+    --deep-teal: #1a3a3f;
+    --mist: #d4c9b0;
+    --glow: rgba(201,150,46,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: #0d0a0f;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(26,58,63,0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,26,26,0.3) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    min-height: 100vh;
+    font-family: 'Crimson Pro', serif;
+    color: var(--parchment);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    display: block;
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 30px auto 0;
+  }
+
+  .subtitle-tag {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease forwards 0.2s;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #a06820 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    opacity: 0;
+    animation: fadeDown 0.8s ease forwards 0.4s;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(201,150,46,0.4));
+  }
+
+  .header-desc {
+    font-size: 1.1rem;
+    color: var(--mist);
+    font-style: italic;
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease forwards 0.6s;
+  }
+
+  /* GRID */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .card {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #111015;
+    border: 1px solid rgba(201,150,46,0.2);
+    transition: transform 0.4s cubic-bezier(.17,.67,.35,1.2), border-color 0.3s, box-shadow 0.4s;
+    opacity: 0;
+    animation: cardReveal 0.7s ease forwards;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+  .card:nth-child(4) { animation-delay: 0.4s; }
+  .card:nth-child(5) { animation-delay: 0.5s; }
+  .card:nth-child(6) { animation-delay: 0.6s; }
+  .card:nth-child(7) { animation-delay: 0.7s; }
+  .card:nth-child(8) { animation-delay: 0.8s; }
+
+  .card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--gold);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(201,150,46,0.2);
+  }
+
+  .card-art {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: blur(20px) brightness(0.5);
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+
+  .card-art .emoji {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 20px rgba(0,0,0,0.8));
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .emoji {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  .card-body {
+    padding: 20px;
+    border-top: 1px solid rgba(201,150,46,0.15);
+  }
+
+  .card-class {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-family: 'Cinzel Decorative', serif;
+  }
+
+  .card-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--parchment);
+    margin-bottom: 8px;
+  }
+
+  .card-teaser {
+    font-size: 0.9rem;
+    color: var(--mist);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,150,46,0.3);
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* MODAL */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,3,8,0.92);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: #111015;
+    border: 1px solid rgba(201,150,46,0.4);
+    border-radius: 6px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: scale(0.85) translateY(40px);
+    transition: transform 0.45s cubic-bezier(.17,.67,.35,1.2);
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8), 0 0 60px rgba(201,150,46,0.1);
+  }
+
+  .overlay.active .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-art {
+    width: 100%;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .modal-art .emoji {
+    position: relative;
+    z-index: 1;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+  }
+
+  .modal-art::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(transparent, #111015);
+  }
+
+  .modal-content {
+    padding: 30px 36px 40px;
+  }
+
+  .modal-class {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Cinzel Decorative', serif;
+    margin-bottom: 8px;
+  }
+
+  .modal-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--parchment);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .modal-latin {
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px 0;
+  }
+
+  .modal-lore {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--mist);
+    margin-bottom: 24px;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-box {
+    background: rgba(201,150,46,0.05);
+    border: 1px solid rgba(201,150,46,0.2);
+    border-radius: 4px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--parchment);
+  }
+
+  .modal-abilities h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .ability-list {
+    list-style: none;
+  }
+
+  .ability-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,150,46,0.1);
+    font-size: 0.95rem;
+    color: var(--mist);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .ability-list li:last-child { border-bottom: none; }
+
+  .ability-icon {
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(201,150,46,0.1);
+    border: 1px solid rgba(201,150,46,0.3);
+    color: var(--gold-light);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    z-index: 10;
+  }
+
+  .close-btn:hover {
+    background: rgba(201,150,46,0.25);
+    transform: rotate(90deg);
+  }
+
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: rgba(201,150,46,0.3); border-radius: 2px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+  }
+
+  /* Particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: drift linear infinite;
+  }
+
+  @keyframes drift {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-content { padding: 20px 20px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<header>
+  <p class="subtitle-tag">✦ Codex Mythica ✦</p>
+  <h1>Bestiario<br>Fantástico</h1>
+  <p class="header-desc">Haz clic en una criatura para revelar sus secretos</p>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close-btn" id="closeBtn">✕</button>
+    <div class="modal-art" id="modalArt"></div>
+    <div class="modal-content">
+      <p class="modal-class" id="modalClass"></p>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-latin" id="modalLatin"></p>
+      <div class="divider"></div>
+      <p class="modal-lore" id="modalLore"></p>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="modal-abilities">
+        <h3>⚔ Habilidades</h3>
+        <ul class="ability-list" id="abilityList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const animals = [
+  {
+    emoji: '🐉',
+    gradient: 'linear-gradient(135deg, #1a0a2e, #3d1a00)',
+    class: 'Dragón',
+    name: 'Ignaroth el Eterno',
+    latin: 'Draco ignis perpetuus',
+    teaser: 'Su aliento moldea montañas y su sueño dura milenios.',
+    tags: ['Fuego', 'Legendario', 'Antiguo'],
+    lore: 'Ignaroth surgió de las fisuras del mundo cuando la tierra aún era joven. Los primeros humanos lo confundieron con una estrella caída; su piel escarlata refleja la luz de mil soles extintos. Se dice que cada escama suya contiene la memoria de una civilización olvidada, y que sus ojos color ámbar son ventanas a épocas que ningún mortal ha presenciado.',
+    stats: { Peligro: '★★★★★', Hábitat: 'Volcanes', Edad: '+12,000 años' },
+    abilities: [
+      { icon: '🔥', text: 'Aliento de Plasma — Funde la roca a distancias de hasta 3 kilómetros. La temperatura alcanza los 6,000 °C.' },
+      { icon: '🛡️', text: 'Escamas Adamantinas — Inmune a la magia elemental y al acero mundano. Solo el meteorito puede rasguñarlo.' },
+      { icon: '🧠', text: 'Telepresencia Ígnica — Puede proyectar su conciencia a través de cualquier llama activa en el mundo.' },
+    ]
+  },
+  {
+    emoji: '🦄',
+    gradient: 'linear-gradient(135deg, #0d1a2e, #2e0d2e)',
+    class: 'Unicornio',
+    name: 'Lunara Argentis',
+    latin: 'Equus luna argentum',
+    teaser: 'Su cuerno purifica lo que la magia oscura ha corrompido.',
+    tags: ['Luz', 'Raro', 'Benévolo'],
+    lore: 'Lunara nació de la primera luna llena, cuando el velo entre mundos era tan delgado como el papel. Su cuerpo es blanco como el marfil de estrellas y su crin fluye con bioluminiscencia propia. Los curanderos la buscan desesperadamente pues su cuerno, llamado Alicornio Puro, convierte el veneno más letal en agua fresca, y su presencia hace florecer jardines en tierra estéril.',
+    stats: { Peligro: '★☆☆☆☆', Hábitat: 'Bosques lunares', Rareza: 'Extraordinaria' },
+    abilities: [
+      { icon: '✨', text: 'Cuerno de Purificación — Neutraliza cualquier maldición o veneno al contacto. Cura heridas incurables.' },
+      { icon: '🌙', text: 'Velo de Luna — Puede volverse invisible bajo la luz de la luna llena durante 7 horas.' },
+      { icon: '💫', text: 'Aura Sanadora — Su presencia pasiva restaura la salud de seres vivos en un radio de 50 metros.' },
+    ]
+  },
+  {
+    emoji: '🦅',
+    gradient: 'linear-gradient(135deg, #1a0800, #3d2a00)',
+    class: 'Ave Mítica',
+    name: 'Pyraxis el Fénix',
+    latin: 'Phoenix aeternus renascens',
+    teaser: 'Muere en llamas cada siglo. Renace más poderoso.',
+    tags: ['Fuego', 'Inmortal', 'Cíclico'],
+    lore: 'Pyraxis ha vivido ciento cuarenta y tres vidas. Cada muerte es un espectáculo cósmico: cuando su corazón se detiene, una explosión de luz dorada cubre un radio de cien kilómetros y fertiliza la tierra durante una generación completa. Su renacimiento dura exactamente 33 horas, tiempo durante el cual la criatura existe como pura energía radiante.',
+    stats: { Peligro: '★★★☆☆', Hábitat: 'Cimas solares', Velocidad: '900 km/h' },
+    abilities: [
+      { icon: '🔥', text: 'Resurrección Ígnea — Al morir, explota en llamas purificadoras y renace de sus propias cenizas.' },
+      { icon: '🌟', text: 'Plumas de Sol — Cada pluma desprendida vale más que todo el oro de un reino; iluminan por un año.' },
+      { icon: '🌡️', text: 'Cuerpo Termonuclear — Su temperatura corporal supera los 3,000 °C en estado de alarma.' },
+    ]
+  },
+  {
+    emoji: '🐲',
+    gradient: 'linear-gradient(135deg, #0a1a0a, #0a2e1a)',
+    class: 'Dragón Lunar',
+    name: 'Zephyris la Niebla',
+    latin: 'Draco nebula orientalis',
+    teaser: 'Serpentea entre nubes. Trae lluvia o sequía según su humor.',
+    tags: ['Agua', 'Viento', 'Oriental'],
+    lore: 'A diferencia de sus primos occidentales, Zephyris no respira fuego sino tifones condensados. Su cuerpo serpentino de quince metros se contorsiona entre estratos atmosféricos con la elegancia de un pez en el océano. Los campesinos de las llanuras la veneran como diosa de las lluvias; ofrecen jade y plata pulida en sus altares durante las épocas de sequía.',
+    stats: { Peligro: '★★★☆☆', Hábitat: 'Estratosfera', Longitud: '15 metros' },
+    abilities: [
+      { icon: '🌊', text: 'Aliento de Tifón — Genera tornados de categoría 5 focalizados en una dirección precisa.' },
+      { icon: '☁️', text: 'Cuerpo Gaseoso — Puede desintegrarse en niebla para atravesar objetos sólidos.' },
+      { icon: '⚡', text: 'Control Climático — Modifica patrones meteorológicos en un radio de 500 kilómetros.' },
+    ]
+  },
+  {
+    emoji: '🦁',
+    gradient: 'linear-gradient(135deg, #1a1200, #2e1a00)',
+    class: 'Quimera',
+    name: 'Khymerax el Trío',
+    latin: 'Chimaera triforme antiqua',
+    teaser: 'Tres cabezas, tres mentes, un solo y terrible propósito.',
+    tags: ['Híbrido', 'Caótico', 'Poderoso'],
+    lore: 'Khymerax es la fusión imposible: cabeza de león con melena de llamas, cuerpo de cabra con escamas metálicas, y cola de serpiente venenosa de diez metros. Las tres cabezas piensan de forma independiente pero comparten un único corazón trino que late en perfecta sincronía. Los griegos antiguos la temían como mensajera del caos entre dioses y mortales.',
+    stats: { Peligro: '★★★★☆', Hábitat: 'Ruinas antiguas', Cabezas: '3 (independientes)' },
+    abilities: [
+      { icon: '🦁', text: 'Rugido Sísmico — El rugido leonino destruye estructuras y desorienta a enemigos en un radio de 200m.' },
+      { icon: '🐐', text: 'Embestida de Acero — El cuerpo de cabra posee fuerza para derribar fortalezas de piedra.' },
+      { icon: '🐍', text: 'Veneno de Serpiente — La cola inyecta un neurotóxico sin antídoto conocido hasta hoy.' },
+    ]
+  },
+  {
+    emoji: '🐋',
+    gradient: 'linear-gradient(135deg, #00111a, #001a2e)',
+    class: 'Leviatán',
+    name: 'Thalassion el Abismo',
+    latin: 'Leviathan abyssus infinitus',
+    teaser: 'Es más antiguo que los océanos. Los oceanos son su hogar.',
+    tags: ['Agua', 'Colosal', 'Primordial'],
+    lore: 'Thalassion existía antes de que los continentes tomaran forma. Su espina dorsal forma la cadena montañosa submarina más larga del mundo. Los cartógrafos lo han confundido con islas en más de treinta ocasiones; marineros imprudentes han anclado barcos en su espalda creyéndola tierra firme, solo para despertar hundiéndose en el abismo cuando la criatura respiraba.',
+    stats: { Peligro: '★★★★★', Hábitat: 'Fosas oceánicas', Tamaño: '2 km de longitud' },
+    abilities: [
+      { icon: '🌊', text: 'Tsunami Voluntario — Al moverse puede generar olas de 300 metros que arrasan costas enteras.' },
+      { icon: '🔊', text: 'Canto del Abismo — Su frecuencia de vocalización detiene el corazón de animales marinos menores.' },
+      { icon: '🌑', text: 'Presión Absoluta — Sobrevive en las fosas más profundas a presiones que aplastarían submarinos.' },
+    ]
+  },
+  {
+    emoji: '🕷️',
+    gradient: 'linear-gradient(135deg, #0f0f0f, #1a001a)',
+    class: 'Arácnida',
+    name: 'Arachnavex la Tejedora',
+    latin: 'Arachna nocturna infinita',
+    teaser: 'Su tela conecta destinos. Cortar un hilo altera el futuro.',
+    tags: ['Oscuridad', 'Destino', 'Misterioso'],
+    lore: 'Arachnavex no teje telarañas sino tejidos del destino. Cada hilo plateado que produce está vinculado a la línea temporal de un ser vivo. Los oráculos la buscan para leer el futuro en sus redes, pero ella solo permite que la vean quienes están dispuestos a sacrificar un recuerdo preciado. Su guarida existe simultáneamente en siete planos de realidad.',
+    stats: { Peligro: '★★★★☆', Hábitat: 'Plano umbral', Ojos: '12 (omnivision)' },
+    abilities: [
+      { icon: '🕸️', text: 'Hilo del Destino — Sus redes capturan la esencia temporal de cualquier ser. Nadie escapa.' },
+      { icon: '👁️', text: 'Visión Plana — Puede ver en todos los planos de existencia simultáneamente.' },
+      { icon: '🔮', text: 'Mordisco Temporal — Su veneno no mata: borra los últimos 10 años de memoria de la víctima.' },
+    ]
+  },
+  {
+    emoji: '🐺',
+    gradient: 'linear-gradient(135deg, #0a0a1a, #1a0a2e)',
+    class: 'Hombre Lobo',
+    name: 'Lycanos el Maldito',
+    latin: 'Homo lupus maldictionis',
+    teaser: 'Cada luna llena, lo humano desaparece por completo.',
+    tags: ['Luna', 'Transformación', 'Trágico'],
+    lore: 'Lycanos fue en vida un rey justo que osó desafiar a la diosa Diana en una cacería sagrada. Como castigo fue transformado en la primera bestia lunática de la historia. Ahora vaga entre dos mundos: de día es el anciano sabio del bosque que cura a los enfermos con hierbas antiguas; de noche bajo la luna llena se convierte en el terror que diezmó ejércitos enteros hace tres siglos.',
+    stats: { Peligro: '★★★★☆', Hábitat: 'Bosques nocturnos', Ciclo: 'Lunar (28 días)' },
+    abilities: [
+      { icon: '🌕', text: 'Transformación Lunar — Se convierte en bestia de 3 metros cada luna llena. Dura exactamente 7 horas.' },
+      { icon: '🐾', text: 'Regeneración Bestial — En forma lobuna, regenera heridas mortales en minutos.' },
+      { icon: '🦷', text: 'Mordisco Contagioso — Transmite la maldición a través de una herida que no cierra durante 3 días.' },
+    ]
+  },
+];
+
+// Build gallery
+const gallery = document.getElementById('gallery');
+animals.forEach((a, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-art" style="background:${a.gradient}">
+      <div class="emoji">${a.emoji}</div>
+    </div>
+    <div class="card-body">
+      <p class="card-class">${a.class}</p>
+      <h3 class="card-name">${a.name}</h3>
+      <p class="card-teaser">${a.teaser}</p>
+      <div class="card-tags">${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(a));
+  gallery.appendChild(card);
+});
+
+// Modal
+const overlay = document.getElementById('overlay');
+const closeBtn = document.getElementById('closeBtn');
+
+function openModal(a) {
+  document.getElementById('modalArt').style.background = a.gradient;
+  document.getElementById('modalArt').innerHTML = `<div class="emoji">${a.emoji}</div>`;
+  document.getElementById('modalClass').textContent = a.class;
+  document.getElementById('modalName').textContent = a.name;
+  document.getElementById('modalLatin').textContent = a.latin;
+  document.getElementById('modalLore').textContent = a.lore;
+
+  const sg = document.getElementById('statGrid');
+  sg.innerHTML = Object.entries(a.stats).map(([k,v]) => `
+    <div class="stat-box">
+      <p class="stat-label">${k}</p>
+      <p class="stat-value">${v}</p>
+    </div>
+  `).join('');
+
+  const al = document.getElementById('abilityList');
+  al.innerHTML = a.abilities.map(ab => `
+    <li><span class="ability-icon">${ab.icon}</span><span>${ab.text}</span></li>
+  `).join('');
+
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+closeBtn.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Particles
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 15) + 's';
+  p.style.width = (1 + Math.random() * 2) + 'px';
+  p.style.height = p.style.width;
+  particlesEl.appendChild(p);
+}
+</script>
+</body>
+</html>
